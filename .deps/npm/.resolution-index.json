@@ -1,0 +1,10 @@
+{
+  "Voting.sol": {
+    "__sources__": {
+      "Voting.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\ncontract Voting{\n    address[] public Voters;\n    address public owner;\n    string[] public conditdates;\n    mapping(string candidate => uint256 voteCount) public voteOfCondidats;\n    mapping(address => bool) public hasVoted;\n\n\n    constructor() {\n        owner =msg.sender;\n    }\n\n\n    function addCondidate(string memory name) public onlyowner{\n        conditdates.push(name);\n    }\n    \n\n    function vote(string memory candidate) public{\n        require(!hasVoted[msg.sender],\"condidat arleady voted\");\n        voteOfCondidats[candidate] = voteOfCondidats[candidate] + 1;\n        hasVoted[msg.sender] = true;\n    }\n\n\n    function getVotes(string memory candidate) public view returns (uint256) {\n        return voteOfCondidats[candidate];\n    }\n    modifier onlyowner(){\n        require(msg.sender == owner,\"sender not the owner\");\n        _;\n    }\n}",
+        "file": "Voting.sol"
+      }
+    }
+  }
+}
